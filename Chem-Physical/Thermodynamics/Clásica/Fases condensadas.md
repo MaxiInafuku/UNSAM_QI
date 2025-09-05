@@ -159,3 +159,42 @@ f_{i}^{*} \gamma_{i}^{R} = K_{i}^{H} \gamma_{i}^{H}
 }
 \end{equation}
 $$
+# Mezclas
+Las propiedades de mezclas que nos interesa analizar son $G^{ex}$ y $\Delta_{mix}G$, ya que a partir de ellas pueden derivarse potenciales químicos, entalpías, entropías, etc. 
+### Escala de Raoult
+El $\Delta_{mix}G$ puede calcularse como:
+$$
+\begin{align*}
+\Delta_{mix}G = G - \sum_{i} G_{i}^{*}
+\end{align*}
+$$
+podemos recordar que para un compuesto puro, el $G=n\mu$ ([[Integración de Euler#Potenciales termodinámicos]]), por lo tanto, para los componentes puros $G_{i}^{*} = n\mu_{i}^{*}$. Por otro lado, para la mezcla, por Euler, $G=\sum_{i} n_{i} \mu_{i}$
+$$
+\begin{align*}
+\Delta_{mix}G &= \sum_{i} n_{i} \mu_{i} - \sum_{i} n_{i} \mu_{i}^{*} \\
+\\
+&=\sum_{i} n_{i} (\mu_{i}^{*} + RT \ln a_{i}^{R}-\mu_{i}^{*})
+\\
+&= RT \sum_{i} n_{i}\ln a_{i}^{R}
+\end{align*}
+$$
+O también podemos escribir:
+$$
+\begin{equation}
+\boxed{
+\Delta_{mix}G = RT \sum_{i} n_{i} \ln x_{i} \gamma_{i}^{R}
+} 
+\end{equation}
+$$
+El cálculo de $G^{ex}$ requiere varios cuidados adicionales y no es tan trivial como parece.
+$$
+\begin{align*}
+G^{ex} &= G-G^{id} 
+\\
+G &= \sum_{i} n_{i} \mu_{i} =
+n_{i} (\mu_{i}^{*} + RT \ln a_{i}^{R})
+\\
+G^{id} &= \sum_{i} n_{i} \mu_{i}^{id} =
+\sum_{i} n_{i} (\mu_{i}^{\mu_{i}})
+\end{align*}
+$$

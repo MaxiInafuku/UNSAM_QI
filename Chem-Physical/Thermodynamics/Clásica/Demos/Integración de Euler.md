@@ -117,3 +117,10 @@ $$
 $$
 donde $x_{i}=n_{i} / n$ y por ende $\sum_{i} x_{i} = 1$.
 
+Una ecuación de gran utilidad práctica sale del $G$ para un sistema con un único componente. En este caso:
+$$
+\begin{equation}
+G = n\mu \Rightarrow \mu = \frac{G}{n} = \bar{G}
+\end{equation}
+$$
+
