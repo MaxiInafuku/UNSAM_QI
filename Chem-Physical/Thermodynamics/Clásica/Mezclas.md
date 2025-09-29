@@ -9,22 +9,18 @@ donde $\ce{ X }$ hace referencia al valor de la propiedad en la mezcla y $X_{i}$
 Se define también el exceso de la propiedad como su desviación respecto a la idealidad:
 $$
 \begin{equation*}
-X^{ex} = X - X^{id}
+X^{E} = X - X^{id}
 \end{equation*}
 $$
 donde $X$ representa la propiedad de la mezcla y $X^{id}$ la propiedad de la mezcla con comportamiento ideal. 
 
-La relación entre ambas propiedades es:
+En un abuso de notación, suele escribirse:
 $$
 \begin{align*}
-X &= \Delta_{mix}X - \sum_{i} X_{i}^{*} 
-\\ \Rightarrow
-X^{ex} &= \Delta_{mix}X + \sum_{i} X_{i}^{*} - X^{id}
-\\
-X^{ex} &= \Delta_{mix}X - \left( X^{id} - \sum_{i} X_{i}^{*} \right)
+X^{E} &= \Delta_{mix}X - \Delta_{mix}^{id}X
 \end{align*}
 $$
-
+donde en este caso, el $X^E$ corresponde en verdad al exceso de mezcla $X^{E} = \Delta_{mix}^{E}X$. Al menos que se aclare, $X^E$ se tomará como el exceso de la cantidad $X$ en el proceso de mezclado. 
 # Volumen
 El volumen está definido de por [[Integración de Euler]] por:
 $$

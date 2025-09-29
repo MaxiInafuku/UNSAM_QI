@@ -224,7 +224,7 @@ $$
 }
 \end{equation}
 $$
-### Propiedades termodinámicas
+### Propiedades de la mezcla
 Una vez calculado los potenciales químicos, es posible obtener las propiedades termodinámicas asociadas al mezclado ([[Mezclas#Entalpía libre]]). 
 $$
 \begin{align*}
@@ -245,22 +245,18 @@ $$
 \Delta_{mix}G &= RT \sum_{i} n_{i} \ln \frac{\varphi_{i}}{\varphi_{i}^{*}} + RT \sum_{i} n_{i} \ln y_{i} = RT \sum_{i} n_{i} \ln \frac{\varphi_{i}}{\varphi_{i}^{*}} + \Delta_{mix}^{id}G
 \end{align*}
 $$
-Mientras que para el $G^{ex}$ tenemos que:
+Sabiendo que $G^E = \Delta_{mix}G - \Delta_{mix}^{id}G$, podemos identificar que:
 $$
 \begin{align*}
-G^{ex} &= \sum_{i} n_{i} \left( RT \ln \frac{p^{0}y_{i}\varphi_{i}}{p^{\theta}} - RT \ln \frac{p^{0}y_{i}}{p^{\theta}} \right) 
-\\
-G^{ex} &= RT \sum_{i} n_{i} \ln \varphi_{i}
+G^{ex} &= RT \sum_{i} n_{i} \ln \frac{\varphi_{i}}{\varphi_{i}^{*}}
 \end{align*}
 $$
-Es común a veces, denominar $\mu_i^{ex} = RT \ln \varphi$, ya que de esta forma se obtiene una ecuación similar a la integrada por Euler, tal que $G^{ex} = \sum_{i} n_{i} \mu_{i}^{ex}$.
-
-Podemos ver claramente que en este caso, el cambio de entalpía libre del proceso de mezcla y el exceso, difieren.
+Es común a veces, denominar $\mu_i^{ex} = RT \ln \varphi_{i}/\varphi_{i}^{*}$, ya que de esta forma se obtiene una ecuación similar a la integrada por Euler, tal que $G^{ex} = \sum_{i} n_{i} \mu_{i}^{ex}$.
 $$
 \begin{equation}
 \boxed{
 \Delta_{mix}G = \sum_{i} n_{i} RT\ln \frac{\varphi_{i}}{\varphi_{i}^{*}} + \sum_{i}n_{i} RT \ln y_{i} \qquad 
-G^{ex} = \sum_{i} n_{i} RT \ln \varphi_{i} = \sum_{i} n_{i} \mu_{i}^{ex}
+G^{ex} = \sum_{i} n_{i} RT \ln \frac{\varphi_{i}}{\varphi_{i}^{*}} = \sum_{i} n_{i} \mu_{i}^{ex}
 }
 \end{equation}
 $$

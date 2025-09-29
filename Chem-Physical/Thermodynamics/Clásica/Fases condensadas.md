@@ -83,6 +83,30 @@ $$
 }
 \end{equation*}
 $$
+En mezclas reales, esta relación no suele ser cierta, porque cada ley tiene validez en $x_i$ cercanas a sus estados tipo. Es decir, puro para Raoult e infinitamente diluido para Henry. 
+
+Algo interesante a notar es que si tenemos una solución que cumple la relación lineal:
+$$
+\begin{equation*}
+p_{i} = cte \cdot x_{i} \qquad 
+\forall x_{i} \in [0,1]
+\end{equation*}
+$$
+Esta solución sería ideal de Henry y Raoult simultáneamente, ya que tendría validez tanto para $x_i$ cercanos a 1, como debería ser por Raoult, pero también en $x_i$ cercanos a 0, como debería ser por Henry. Si definimos la $p_i^*$ como:
+$$
+\begin{equation*}
+p_{i}^{*} = \lim_{ x_{i} \to 1 } \frac{ \partial p_{i} }{ \partial x_{i} } 
+\end{equation*}
+$$
+tendríamos que $cte = p_i^*$.
+
+Al mismo tiempo, podemos definir la constante de Henry ideal como:
+$$
+\begin{equation*}
+K_{i}^{H,id} = \lim_{ x_{i} \to 0 } \frac{ \partial p_{i} }{ \partial x_{i} } 
+\end{equation*}
+$$
+por lo que también se tendría que $cte=K_{i}^{H,id}$.
 ## Raoult no ideal
 Para el caso no ideal, simplemente se modifica la ley de Raoult de forma tal que ahora se escribe:
 $$
@@ -159,8 +183,18 @@ f_{i}^{*} \gamma_{i}^{R} = K_{i}^{H} \gamma_{i}^{H}
 }
 \end{equation}
 $$
+En este caso, se puede hallar $f_i^*$ y $K_{i}^{H}$ a partir de un gráfico de fugacidad en función de $x_i$ como:
+$$
+\begin{align*}
+f_{i}^{*} &= \lim_{ x_{i} \to 1 } \frac{ \partial f_{i} }{ \partial x_{i} } 
+\\
+K_{i}^{H} &= \lim_{ x_{i} \to 0 } \frac{ \partial f_{i} }{ \partial x_{i} } 
+\end{align*}
+$$
+![[Pasted image 20250913131728.png|center|550]]
+
 # Mezclas
-Las propiedades de mezclas que nos interesa analizar son $G^{ex}$ y $\Delta_{mix}G$, ya que a partir de ellas pueden derivarse potenciales químicos, entalpías, entropías, etc. 
+Las propiedades de mezclas que nos interesa analizar son $G^{E}$ y $\Delta_{mix}G$ ([[Mezclas]]), ya que a partir de ellas pueden derivarse potenciales químicos, entalpías, entropías, etc. 
 ### Escala de Raoult
 El $\Delta_{mix}G$ puede calcularse como:
 $$
@@ -186,15 +220,72 @@ $$
 } 
 \end{equation}
 $$
-El cálculo de $G^{ex}$ requiere varios cuidados adicionales y no es tan trivial como parece.
+El cálculo de $G^{E}$ ([[Mezclas]]):
 $$
 \begin{align*}
-G^{ex} &= G-G^{id} 
+G^{E} &= \Delta_{mix}G-\Delta_{mix}^{id}G 
 \\
-G &= \sum_{i} n_{i} \mu_{i} =
-n_{i} (\mu_{i}^{*} + RT \ln a_{i}^{R})
+G^{E} &= 
+RT \sum_{i} n_{i} \ln x_{i}\gamma_{i}^{R} - RT \sum_{i} n_{i} \ln x_{i}
 \\
-G^{id} &= \sum_{i} n_{i} \mu_{i}^{id} =
-\sum_{i} n_{i} (\mu_{i}^{\mu_{i}})
+G^{E} &= RT\sum_{i} n_{i} \ln \gamma_{i}^{R}
 \end{align*}
+$$
+donde podemos ver que esto tiene la misma estructura que un $G$ dado por integración de Euler:
+$$
+\begin{equation}
+\boxed{
+G^{E} = \sum_{i} n_{i} \mu_{i}^{E} \qquad 
+\mu_{i}^{E} = RT\ln\gamma_{i}^{R}
+}
+\end{equation}
+$$
+### Escala de Henry
+Para el caso de la escala de Henry, se tiene que:
+$$
+\begin{align*}
+\Delta_{mix}G &= \sum_{i} n_{i} \mu_{i} - \sum_{i} n_{i} \mu_{i}^{*} \\
+\\
+&=\sum_{i} n_{i} (\mu_{i}^{\infty} + RT \ln a_{i}^{H}-\mu_{i}^{*})
+\\
+&= RT \sum_{i} n_{i}(\ln a_{i}^{H} + \mu_{i}^{\infty}-\mu_{i}^{*})
+\end{align*}
+$$
+donde también podemos usar que $\mu_{i}^{\infty}-\mu_{i}^{*} = RT \ln (K_{i}^{H}/f_{i}^{*})$ para expresar:
+$$
+\begin{equation}
+\boxed{
+\Delta_{mix}G = \sum_{i} n_{i} \left( RT\ln a_{i}^{H} + RT \ln \frac{K_{i}^{H}}{f_{i}^{*}} \right) = 
+\sum_{i} n_{i} (RT\ln a_{i}^{H} + \mu_{i}^{\infty}-\mu_{i}^{*})
+}
+\end{equation}
+$$
+Observamos que a diferencia del resultado obtenido por Raoult, aparecen los términos de ambas escalas, lo que suele ser menos práctico.
+Notemos que para una mezcla ideal, que sigue la ley $p_i = cte \cdot x_i$, el $\Delta_{mix}^{id}G$ es el mismo ya que:
+$$
+\begin{align*}
+\Delta_{mix}^{id}G = \sum_{i} n_{i}RT (\mu_{i}^{\infty,id} + \ln x_{i}) - \sum_{i} n_{i} RT \mu_{i}^{*,id}
+\end{align*}
+$$
+y como $\mu_{i}^{\infty,id} = \mu_{i}^{*,id}$ se tiene que:
+$$
+\begin{equation*}
+\Delta_{mix}^{id}G = RT \sum_{i} n_{i} \ln x_{i}
+\end{equation*}
+$$
+Para el $G^{E}$ se tiene que:
+$$
+\begin{align*}
+G^{E} &= \Delta_{mix}G-\Delta_{mix}^{id}G
+\\
+G^{E} &= \sum_{i} n_{i} (RT\ln a_{i}^{H} + \mu_{i}^{\infty}-\mu_{i}^{*}) - \sum_{i} n_{i} RT \ln x_{i}
+\\
+G^{E} &= \sum_{i} n_{i} \left( RT \ln \frac{K_{i}^{H}}{f_{i}^{*}} + RT \ln \gamma_{i}^{H} \right)
+\end{align*}
+$$
+A diferencia de lo que ocurre para Raoult, no tenemos algo simple como: 
+$$
+\begin{equation*}
+G^{E} \neq \sum_{i} n_{i} RT \ln \gamma_{i}^{H}
+\end{equation*}
 $$

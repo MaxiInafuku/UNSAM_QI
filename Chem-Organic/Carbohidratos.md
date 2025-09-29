@@ -1,4 +1,4 @@
-No pueden ser hidrolizados a unidades más simples
+vvNo pueden ser hidrolizados a unidades más simples
 - Se designan con la terminación **-osa**
 - Pueden ser **aldo-** o **ceto-** según sean aldehídos o cetonas respectivamente
 - La designación **D o L** está dada por la dirección del -OH del último carbono quiral en su forma abierta. El -OH para la derecha es D y el -OH para la izquierda es L. 
